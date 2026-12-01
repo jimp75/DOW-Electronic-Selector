@@ -1,7 +1,7 @@
 /* Dow electronics selector data. Updated monthly by the GitHub Actions workflow (scripts/refresh.mjs). */
 window.DOW_DATA={
-"updated":"2026-11-12T07:26Z",
-"changes":"added 4",
+"updated":"2026-12-01T07:07Z",
+"changes":"none",
 "products":[
 {"n":"DOWSIL™ TC-4083 Dispensable Thermal Pad","fn":"thermal","type":"Gap filler","k":10,"cure":"Not stated","parts":"2K","mkt":["Consumer, computer & comms","Transportation & e-mobility","Industrial power & energy","Lighting","Aerospace & defense","Space & launch"],"app":"Telecom, high frequency devices (5G), and advanced driver assistance systems (ADAS)","d":"Two-part blue dispensable gap filler, 10 W/m·K. Key points: fast dispensing.","f":["blue","fast dispensing","gap filler","dispensable"],"u":"https://www.dow.com/en-us/pdp.dowsil-tc-4083-dispensable-thermal-pad.502536z.html"},
 {"n":"DOWSIL™ TC-4060 GB250 Thermal Gel","fn":"thermal","type":"Gap filler","k":6,"cure":"Not stated","parts":"2K","mkt":["Consumer, computer & comms","Transportation & e-mobility","Industrial power & energy","Lighting","Aerospace & defense","Space & launch"],"app":"Converters/inverters, on-board-chargers (OBC), and electronic control units (ECU)","d":"Two-part blue dispensable gap filler, 6 W/m·K. Key points: fast dispensing.","f":["blue","fast dispensing","gap filler"],"u":"https://www.dow.com/en-us/pdp.dowsil-tc-4060-gb250-thermal-gel.508008z.html"},
