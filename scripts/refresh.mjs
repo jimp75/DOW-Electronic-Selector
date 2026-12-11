@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const FILE = new URL("../products.js", import.meta.url);
 const FN_ORDER = ["thermal", "protection", "assembly", "conductive", "prep", "fluids"];
-const KEYS = ["n","fn","type","k","cure","cureAlt","parts","ratio","visc","hard","temp","mkt","app","d","f","u"];
+const KEYS = ["n","fn","type","k","cure","cureAlt","parts","ratio","visc","hard","temp","mkt","app","d","f","u","disc"];
 const SUBS=[["Consumer, Computer and Communications","Consumer, computer & comms"],["Transportation and e-mobility","Transportation & e-mobility"],
  ["Industrial Power and Energy","Industrial power & energy"],["Lighting","Lighting"],["Avionics, Aerospace and Defense","Aerospace & defense"],
  ["Avionics, Aerospace and Defense|Rockets, Satellites and Launch Equipment","Space & launch"],["MEMS Sensors and Actuators","MEMS sensors & actuators"],
@@ -171,7 +171,7 @@ tech.forEach(([, r]) => { if (!r) return; r.items.forEach(o => { const k = nk(o.
 extras.forEach(o => { const k = nk(o.n); if (!fresh.has(k)) fresh.set(k, { ...o, subs: new Set(), extra: true }); });
 
 const byKey = new Map(P.map(p => [nk(p.n), p]));
-const out = [], added = [], removed = [], retagged = [];
+const out = [], added = [], removed = [], retagged = [], reappeared = [];
 const pick = p => { const e = {}; KEYS.forEach(x => { if (p[x] !== undefined && p[x] !== null) e[x] = p[x]; }); return e; };
 fresh.forEach((o, k) => {
   if (excluded(o.n)) return;
@@ -182,14 +182,14 @@ fresh.forEach((o, k) => {
     mkt = MKT_ORDER.filter(m => mkt.includes(m));
   }
   if (!mkt.length) mkt = ["Electronics (general)"];
-  if (cur) { const e = pick(cur); if (JSON.stringify(cur.mkt) !== JSON.stringify(mkt)) { retagged.push(cur.n); e.mkt = mkt; } if (o.u && o.u !== cur.u) e.u = o.u; out.push(e); byKey.delete(k); }
+  if (cur) { const e = pick(cur); if (JSON.stringify(cur.mkt) !== JSON.stringify(mkt)) { retagged.push(cur.n); e.mkt = mkt; } if (o.u && o.u !== cur.u) e.u = o.u; if (e.disc) { reappeared.push(cur.n); delete e.disc; } out.push(e); byKey.delete(k); }
   else { const e = classifyNew(o, mkt); out.push(e); added.push(e.n); }
 });
-byKey.forEach(p => { if (complete && /\/pdp\./.test(p.u || "")) removed.push(p.n); else out.push(pick(p)); });
+byKey.forEach(p => { if (complete && /\/pdp\./.test(p.u || "")) { const e = pick(p); if (!e.disc) { e.disc = new Date().toISOString().slice(0, 10); removed.push(p.n); } out.push(e); } else out.push(pick(p)); });
 out.sort((a, b) => FN_ORDER.indexOf(a.fn) - FN_ORDER.indexOf(b.fn) || a.type.localeCompare(b.type) || (b.k || 0) - (a.k || 0) || a.n.localeCompare(b.n));
 if (out.length < P.length * 0.7) { console.error(`Result looks wrong (${out.length} products vs ${P.length} before). Nothing changed.`); process.exit(1); }
 
-const parts = []; if (added.length) parts.push(`added ${added.length}`); if (removed.length) parts.push(`removed ${removed.length}`); if (retagged.length) parts.push(`${retagged.length} submarket tag changes`);
+const parts = []; if (added.length) parts.push(`added ${added.length}`); if (removed.length) parts.push(`${removed.length} newly marked discontinued`); if (reappeared.length) parts.push(`${reappeared.length} listed again`); if (retagged.length) parts.push(`${retagged.length} submarket tag changes`);
 const changes = parts.join("; ") || "none";
 const updated = new Date().toISOString().slice(0, 16) + "Z";
 const js = "/* Dow electronics selector data. Updated twice a month by the GitHub Actions workflow (scripts/refresh.mjs). */\nwindow.DOW_DATA={\n\"updated\":" + JSON.stringify(updated) + ",\n\"changes\":" + JSON.stringify(changes) + ",\n\"products\":[\n" +
@@ -197,4 +197,4 @@ const js = "/* Dow electronics selector data. Updated twice a month by the GitHu
 fs.writeFileSync(FILE, js);
 console.log(`Done: ${out.length} products; ${changes}.`);
 if (added.length) console.log("Added: " + added.join(" | "));
-if (removed.length) console.log("Removed: " + removed.join(" | "));
+if (removed.length) console.log("Marked discontinued: " + removed.join(" | "));
