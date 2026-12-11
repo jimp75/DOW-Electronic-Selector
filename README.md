@@ -6,7 +6,7 @@ A public, self-updating product selector for Dow's electronics materials (DOWSIL
 
 ## How it stays current
 - `products.js` holds the product data (name, function, type, thermal conductivity, cure, components, Dow submarkets, particularities, links to the product page and TDS).
-- `.github/workflows/refresh.yml` runs on the 1st of every month (and on demand from **Actions → Refresh product data → Run workflow**).
+- `.github/workflows/refresh.yml` runs on the 1st and 15th of every month (and on demand from **Actions → Refresh product data → Run workflow**).
 - It opens Dow's public electronics product listings in a headless browser (`scripts/refresh.mjs`), adds new products, removes discontinued ones, updates submarket tags, and commits `products.js`. GitHub Pages then serves the new data.
 - No API keys or paid services are used. If Dow's listing can't be read completely, the job fails and changes nothing; GitHub emails the repository owner.
 

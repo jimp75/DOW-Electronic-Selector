@@ -1,4 +1,4 @@
-// Monthly refresh of products.js from Dow's public electronics product listings.
+// Twice-monthly refresh of products.js from Dow's public electronics product listings.
 // Runs in GitHub Actions with a headless Chromium (Playwright). No API keys, no paid services.
 // Safety: if Dow's listing can't be read completely, the script exits with an error and changes nothing.
 import { chromium } from "playwright";
@@ -192,7 +192,7 @@ if (out.length < P.length * 0.7) { console.error(`Result looks wrong (${out.leng
 const parts = []; if (added.length) parts.push(`added ${added.length}`); if (removed.length) parts.push(`removed ${removed.length}`); if (retagged.length) parts.push(`${retagged.length} submarket tag changes`);
 const changes = parts.join("; ") || "none";
 const updated = new Date().toISOString().slice(0, 16) + "Z";
-const js = "/* Dow electronics selector data. Updated monthly by the GitHub Actions workflow (scripts/refresh.mjs). */\nwindow.DOW_DATA={\n\"updated\":" + JSON.stringify(updated) + ",\n\"changes\":" + JSON.stringify(changes) + ",\n\"products\":[\n" +
+const js = "/* Dow electronics selector data. Updated twice a month by the GitHub Actions workflow (scripts/refresh.mjs). */\nwindow.DOW_DATA={\n\"updated\":" + JSON.stringify(updated) + ",\n\"changes\":" + JSON.stringify(changes) + ",\n\"products\":[\n" +
   out.map(e => "{" + KEYS.filter(k => e[k] !== undefined && e[k] !== null).map(k => JSON.stringify(k) + ":" + JSON.stringify(e[k])).join(",") + "}").join(",\n") + "\n]};\n";
 fs.writeFileSync(FILE, js);
 console.log(`Done: ${out.length} products; ${changes}.`);

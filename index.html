@@ -310,7 +310,7 @@ footer p.made{margin-top:14px;font-size:11.5px}
       <li><a href="https://www.dow.com/en-us/product-technology/pt-adhesives-sealants/pg-adhesives-adhesives-sealants-electronics.html" target="_blank" rel="noopener">Adhesives &amp; Sealants for Electronics | Dow Inc.</a> <span>RTV and heat-cure adhesives, foams</span></li>
     </ol>
   </div>
-  <p>Unofficial selector compiled from the public Dow pages listed above and re-checked automatically every month. Values are typical and for preliminary screening only; they are not specifications. Confirm all properties against the current technical data sheet and consult Dow before qualification. DOWSIL™ and SYLGARD™ are trademarks of The Dow Chemical Company.</p>
+  <p>Unofficial selector compiled from the public Dow pages listed above and re-checked automatically twice a month (1st and 15th). Values are typical and for preliminary screening only; they are not specifications. Confirm all properties against the current technical data sheet and consult Dow before qualification. DOWSIL™ and SYLGARD™ are trademarks of The Dow Chemical Company.</p>
   <p class="made">Updated automatically once a month<br>Made by Pedro Jesus - 2026</p>
 </footer>
 
@@ -360,7 +360,7 @@ function parseQ(raw){
 const wordHit=(ix,w)=>(SYN[w]||[w]).some(s=>ix.includes(s));
 Object.assign(SYN,{hardness:["hardness","shore","durometer"],shore:["shore","durometer"],durometer:["durometer","shore","hardness"],
   viscosity:["viscosity","mpa","cp "],tensile:["tensile"],elongation:["elongation"],dielectric:["dielectric"],"volume resistivity":["volume resistivity"]});
-/* Full text of the technical data sheets (docs.js, rebuilt monthly). Loaded after the page, so the page never waits for it. */
+/* Full text of the technical data sheets (docs.js, rebuilt twice a month). Loaded after the page, so the page never waits for it. */
 const nk=n=>n.replace(/[™®]/g,"").replace(/\\_/g,"_").toLowerCase().replace(/\s+/g,"");
 let DOCS={};
 function docText(p){const d=DOCS[p.dk];if(!d)return"";if(d.l===undefined)d.l=d.t.toLowerCase();return d.l;}
