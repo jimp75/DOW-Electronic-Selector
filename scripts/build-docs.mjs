@@ -92,7 +92,7 @@ if (failed.length) console.log("Failed: " + failed.join(" | "));
 if (ok < P.length * 0.5) { console.error("Fewer than half of the data sheets could be read. docs.js left unchanged."); process.exit(1); }
 
 const keys = Object.keys(docs).sort();
-const js = "/* Text of Dow technical data sheets, for the selector's full-text search. Rebuilt monthly by scripts/build-docs.mjs. */\nwindow.DOW_DOCS={\"updated\":" +
+const js = "/* Text of Dow technical data sheets, for the selector's full-text search. Rebuilt twice a month by scripts/build-docs.mjs. */\nwindow.DOW_DOCS={\"updated\":" +
   JSON.stringify(new Date().toISOString().slice(0, 16) + "Z") + ",\n\"docs\":{\n" + keys.map(k => JSON.stringify(k) + ":" + JSON.stringify(docs[k])).join(",\n") + "\n}};\n";
 fs.writeFileSync(OUT, js);
 console.log(`docs.js written: ${keys.length} products, ${(js.length / 1e6).toFixed(1)} MB.`);

@@ -2,7 +2,7 @@ name: Refresh product data from dow.com
 
 on:
   schedule:
-    - cron: "59 4 1 * *"   # 1st of every month, 04:59 UTC
+    - cron: "59 4 1,15 * *"   # 1st and 15th of every month, 04:59 UTC
   workflow_dispatch: {}     # "Run workflow" button in the Actions tab
 
 permissions:
@@ -33,4 +33,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add products.js docs.js extras.json
-          git diff --cached --quiet || (git commit -m "Monthly refresh of product data and data sheet text from dow.com" && git push)
+          git diff --cached --quiet || (git commit -m "Twice-monthly refresh of product data and data sheet text from dow.com" && git push)
